@@ -1,74 +1,91 @@
-Projeto Edson: O Narrador Inteligente da Esporte da Sorte
-O Edson é um assistente virtual de elite focado em apostas esportivas e engajamento. Ele não apenas fornece dados; ele narra a experiência do torcedor. Utilizando a persona icônica de Galvão Bueno, o Edson transforma estatísticas frias em narrações emocionantes e personalizadas, focando na conversão direta para a plataforma Esporte da Sorte.
+Projeto Edson: O Narrador Inteligente (Esporte da Sorte)
+"Bem amigos da rede mundial de computadores! Haja coração para essa automação!"
 
-🚀 Funcionalidades Principais
-Smart Onboarding: Sistema inteligente que identifica usuários novos e extrai nome e time do coração automaticamente através de Processamento de Linguagem Natural (NLP).
+O Projeto Edson é um agente de IA autônomo e multimodal, projetado para revolucionar o engajamento em apostas esportivas. Ele combina a nostalgia das narrações de Galvão Bueno com o poder do RAG (Retrieval-Augmented Generation) em tempo real para entregar palpites precisos, notícias frescas e áudios emocionantes.
 
-IA Proativa (Boletim Matinal): Todo dia, às 08:00, o Edson acorda e pesquisa as últimas novidades, jogos e odds do time do usuário para enviar um resumo personalizado.
+🏗️ Arquitetura do Sistema
+A solução foi desenhada seguindo o padrão de Agentes Reativos e Proativos, orquestrados via n8n.
 
-RAG com Internet (Search Tool): Integração com SerpAPI para garantir que a IA nunca alucine. Antes de dar um palpite, o Edson consulta a web em tempo real.
+Snippet de código
+graph TD
+    A[Schedule Trigger 08:00] --> B[PostgreSQL SELECT]
+    B --> C{Usuário Ativo?}
+    C -- Sim --> D[SerpAPI - Google Search]
+    D --> E[Gemini 1.5 - AI Agent]
+    E --> F[ElevenLabs - Voice Synth]
+    F --> G[Telegram Bot API]
+    G --> H[Conversão: Link de Afiliado]
+    
+    I[Telegram Webhook] --> J[Onboarding Flow]
+    J --> B
+Componentes Principais:
+Orquestração: n8n (Self-hosted/Cloud).
 
-Multimodalidade (Voz): O bot não apenas escreve, ele fala! Integração com ElevenLabs/OpenAI TTS para gerar áudios com o timbre e os bordões do Galvão Bueno.
+LLM (Cérebro): Google Gemini 1.5 Pro & Flash.
 
-Filtro Anti-Concorrência: Lógica avançada para extrair dados de portais de notícias sem citar fontes externas, mantendo o foco 100% na marca Esporte da Sorte.
+Banco de Dados: PostgreSQL (Persistência de perfis e histórico).
 
-Conversão Direta: Implementação de botões dinâmicos (Inline Keyboards) com links de afiliados integrados.
+Busca em Tempo Real: SerpAPI (Google Search Engine).
 
-🛠️ Arquitetura Técnica
-O projeto foi desenhado em uma estrutura de microsserviços orquestrada pelo n8n:
+Sintetização de Voz: ElevenLabs (Clonagem de voz do Galvão Bueno).
 
-Gatilhos (Triggers): Webhooks do Telegram para conversas em tempo real e Cron Jobs para envios automáticos.
+Interface: Telegram Bot API.
 
-Cérebro (LLM): Google Gemini 1.5 Pro/Flash com Chain of Thought para tomada de decisão sobre quando usar ferramentas de busca.
+🌟 Funcionalidades de Engenharia
+1. Smart Onboarding (NLP-Driven)
+Diferente de bots comuns, o Edson não usa formulários travados. Ele utiliza um Information Extractor baseado em IA para identificar o nome e o time do coração do usuário durante uma conversa natural.
 
-Memória (DB): PostgreSQL para gerenciar perfis de torcedores e histórico de interações.
+2. Proatividade Matinal (Cron-Job)
+O sistema não espera o usuário. Às 08:00 AM, o trigger dispara uma sequência que:
 
-Ferramentas (Tools): Google Search via SerpAPI para coleta de dados de odds e notícias de última hora.
+Consulta o banco de dados.
 
-📋 Pré-requisitos
-Para rodar este projeto, você precisará das seguintes chaves de API:
+Realiza pesquisas exaustivas via SerpAPI (Excluindo portais como GE/Globo para evitar conflitos de branding).
 
-GEMINI_API_KEY (Google AI Studio)
+Gera um roteiro de rádio personalizado.
 
-TELEGRAM_BOT_TOKEN (BotFather)
+3. Filtro Anti-Concorrência & Persona
+O Prompt Engineering foi otimizado para que a IA atue como um narrador exclusivo da Esporte da Sorte.
 
-SERPAPI_API_KEY (Google Search Results)
+Zero Alucinação: Proibido falar sem consultar a ferramenta de busca.
 
-ELEVENLABS_API_KEY (Para clonagem de voz)
+Identidade Própria: Transforma notícias de terceiros em "informações exclusivas da nossa cabine".
 
-Instância de banco de dados PostgreSQL.
-
-🔧 Configuração no n8n
-Importe o arquivo JSON do workflow (disponível na pasta /workflows).
-
-Configure as credenciais para cada nó (Telegram, Postgres, Gemini, SerpAPI).
-
-Crie a tabela no seu banco de dados:
-
+🛠️ Configuração Técnica
+Variáveis de Ambiente Necessárias
+Bash
+GEMINI_API_KEY=
+TELEGRAM_BOT_TOKEN=
+SERPAPI_API_KEY=
+ELEVENLABS_API_KEY=
+POSTGRES_DB_URL=
+Estrutura de Dados (PostgreSQL)
 SQL
 CREATE TABLE usuarios_edson (
     id SERIAL PRIMARY KEY,
-    telefone VARCHAR(50) UNIQUE,
+    telefone VARCHAR(50) UNIQUE NOT NULL,
     nome VARCHAR(100),
     time_favorito VARCHAR(100),
-    onboarding_completo BOOLEAN DEFAULT FALSE
+    onboarding_completo BOOLEAN DEFAULT FALSE,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-Ative os fluxos e prepare o grito de gol!
+🎯 Objetivo de Negócio
+O foco central do projeto é o LTV (Lifetime Value) e a Conversão. Ao humanizar o bot com uma voz icônica e informações úteis (odds e notícias), aumentamos a taxa de clique nos botões de aposta da Esporte da Sorte, transformando um simples bot em um canal de vendas lucrativo.
 
-🤝 Contribuidor
+👨‍💻 Desenvolvedor
 Paulo Gabriel Morais Santana da Silva
 
 Programador & Estudante de Sistemas de Informação (UNINASSAU).
 
-Focado em IA, Automação e DevOps.
+Desenvolvedor da Startup Oxê Comprei!.
 
-Desenvolvedor da startup Oxê Comprei!.
+Especialista em automação com foco em IA e experiência do usuário.
 
-🎙️ Bordões Integrados
-"Bem amigos da Esporte da Sorte!"
+O que mudou aqui?
+Diagrama Mermaid: Mostra visualmente como os dados fluem.
 
-"Haja coração!"
+Seção de Engenharia: Explica o porquê das tecnologias (NLP, Cron-Job, Persona).
 
-"Olho no lance!"
+Variáveis e SQL: Facilita para quem for testar o projeto no Git.
 
-"Pode preparar o grito de gol!"
+Foco em Negócio: Mostra que você não criou apenas um "brinquedo", mas uma ferramenta de conversão.
