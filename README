@@ -1,0 +1,74 @@
+Projeto Edson: O Narrador Inteligente da Esporte da Sorte
+O Edson é um assistente virtual de elite focado em apostas esportivas e engajamento. Ele não apenas fornece dados; ele narra a experiência do torcedor. Utilizando a persona icônica de Galvão Bueno, o Edson transforma estatísticas frias em narrações emocionantes e personalizadas, focando na conversão direta para a plataforma Esporte da Sorte.
+
+🚀 Funcionalidades Principais
+Smart Onboarding: Sistema inteligente que identifica usuários novos e extrai nome e time do coração automaticamente através de Processamento de Linguagem Natural (NLP).
+
+IA Proativa (Boletim Matinal): Todo dia, às 08:00, o Edson acorda e pesquisa as últimas novidades, jogos e odds do time do usuário para enviar um resumo personalizado.
+
+RAG com Internet (Search Tool): Integração com SerpAPI para garantir que a IA nunca alucine. Antes de dar um palpite, o Edson consulta a web em tempo real.
+
+Multimodalidade (Voz): O bot não apenas escreve, ele fala! Integração com ElevenLabs/OpenAI TTS para gerar áudios com o timbre e os bordões do Galvão Bueno.
+
+Filtro Anti-Concorrência: Lógica avançada para extrair dados de portais de notícias sem citar fontes externas, mantendo o foco 100% na marca Esporte da Sorte.
+
+Conversão Direta: Implementação de botões dinâmicos (Inline Keyboards) com links de afiliados integrados.
+
+🛠️ Arquitetura Técnica
+O projeto foi desenhado em uma estrutura de microsserviços orquestrada pelo n8n:
+
+Gatilhos (Triggers): Webhooks do Telegram para conversas em tempo real e Cron Jobs para envios automáticos.
+
+Cérebro (LLM): Google Gemini 1.5 Pro/Flash com Chain of Thought para tomada de decisão sobre quando usar ferramentas de busca.
+
+Memória (DB): PostgreSQL para gerenciar perfis de torcedores e histórico de interações.
+
+Ferramentas (Tools): Google Search via SerpAPI para coleta de dados de odds e notícias de última hora.
+
+📋 Pré-requisitos
+Para rodar este projeto, você precisará das seguintes chaves de API:
+
+GEMINI_API_KEY (Google AI Studio)
+
+TELEGRAM_BOT_TOKEN (BotFather)
+
+SERPAPI_API_KEY (Google Search Results)
+
+ELEVENLABS_API_KEY (Para clonagem de voz)
+
+Instância de banco de dados PostgreSQL.
+
+🔧 Configuração no n8n
+Importe o arquivo JSON do workflow (disponível na pasta /workflows).
+
+Configure as credenciais para cada nó (Telegram, Postgres, Gemini, SerpAPI).
+
+Crie a tabela no seu banco de dados:
+
+SQL
+CREATE TABLE usuarios_edson (
+    id SERIAL PRIMARY KEY,
+    telefone VARCHAR(50) UNIQUE,
+    nome VARCHAR(100),
+    time_favorito VARCHAR(100),
+    onboarding_completo BOOLEAN DEFAULT FALSE
+);
+Ative os fluxos e prepare o grito de gol!
+
+🤝 Contribuidor
+Paulo Gabriel Morais Santana da Silva
+
+Programador & Estudante de Sistemas de Informação (UNINASSAU).
+
+Focado em IA, Automação e DevOps.
+
+Desenvolvedor da startup Oxê Comprei!.
+
+🎙️ Bordões Integrados
+"Bem amigos da Esporte da Sorte!"
+
+"Haja coração!"
+
+"Olho no lance!"
+
+"Pode preparar o grito de gol!"
