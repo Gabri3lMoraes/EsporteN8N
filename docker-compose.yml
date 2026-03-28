@@ -1,0 +1,35 @@
+services:
+  # BANCO DE DADOS (PostgreSQL)
+  postgres:
+    image: postgres:15-alpine
+    container_name: agent_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: super_password_123
+      POSTGRES_DB: agent_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+
+  # N8N
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: agent_n8n
+    restart: always
+    environment:
+      - WEBHOOK_URL=https://spam-hydrogen-production-print.trycloudflare.com/
+      - GENERIC_TIMEZONE=America/Recife
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - "D:/download/StatsBomb/Stats/data:/home/node/.n8n-files/statsbomb_data"
+      - "D:/download/FBREF/FBREF:/home/node/dados_scout"
+    ports:
+      - "5678:5678"
+
+volumes:
+  pgdata:
+  n8n_data:
+  wpp_sessions:
