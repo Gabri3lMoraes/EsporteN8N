@@ -1,49 +1,12 @@
-# 🎙️ Esportes da Sorte | Edson IA Narrator
+Projeto Edson: O Narrador Inteligente (Esporte da Sorte)
+"Bem amigos da rede mundial de computadores! Haja coração para essa automação!"
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Em_Desenvolvimento-green?style=for-the-badge" alt="Status">
-  <img src="https://img.shields.io/badge/Hackathon-UNINASSAU-blue?style=for-the-badge" alt="Hackathon">
-</p>
+O Projeto Edson é um agente de IA autônomo e multimodal, projetado para revolucionar o engajamento em apostas esportivas. Ele combina a nostalgia das narrações de Galvão Bueno com o poder do RAG (Retrieval-Augmented Generation) em tempo real para entregar palpites precisos, notícias frescas e áudios emocionantes.
 
-> "Bem amigos da rede mundial de computadores! Haja coração para essa automação!"
+🏗️ Arquitetura do Sistema
+A solução foi desenhada seguindo o padrão de Agentes Reativos e Proativos, orquestrados via n8n.
 
-O **Projeto Edson** é um agente de IA autônomo e multimodal, projetado para revolucionar o engajamento em apostas esportivas. Ele combina a nostalgia das narrações de Galvão Bueno com o poder do **RAG (Retrieval-Augmented Generation)** em tempo real para entregar palpites precisos, notícias frescas e áudios emocionantes.
-
----
-
-## 📌 Sumário
-- [Sobre o Projeto](#-sobre-o-projeto)
-- [Funcionalidades](#-funcionalidades)
-- [Arquitetura Técnica](#-arquitetura-técnica)
-- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
-- [Configuração e Instalação](#-configuração-e-instalação)
-- [Desafios Técnicos](#-desafios-técnicos)
-- [Equipe](#-equipe)
-
----
-
-## 📖 Sobre o Projeto
-O Edson não é apenas um chatbot; é um **ecossistema de conversão**. O objetivo principal é aumentar o **LTV (Lifetime Value)** dos apostadores da **Esporte da Sorte**, entregando valor diário através de informações privilegiadas e entretenimento.
-
----
-
-## 🚀 Funcionalidades
-
-| Funcionalidade | Descrição |
-| :--- | :--- |
-| **Smart Onboarding** | Identifica usuários e extrai Nome/Time via NLP em conversa natural. |
-| **Boletim Proativo** | Envio automático (Cron) às 08:00 AM com as "Boas do Dia". |
-| **RAG Real-Time** | Busca ativa via SerpAPI para garantir que o palpite é baseado em dados reais. |
-| **Voz do Galvão** | Geração de áudios imersivos via ElevenLabs com bordões icônicos. |
-| **Filtro Anti-Churn** | Bloqueio de sites concorrentes (GE/Globo) nas referências de busca. |
-
----
-
-## 🏗️ Arquitetura Técnica
-
-A solução utiliza uma orquestração de Agentes Reativos e Proativos via **n8n**.
-
-```mermaid
+Snippet de código
 graph TD
     A[Schedule Trigger 08:00] --> B[PostgreSQL SELECT]
     B --> C{Usuário Ativo?}
@@ -55,30 +18,48 @@ graph TD
     
     I[Telegram Webhook] --> J[Onboarding Flow]
     J --> B
+Componentes Principais:
+Orquestração: n8n (Self-hosted/Cloud).
 
-    🛠️ Tecnologias Utilizadas
-Orquestração: n8n
+LLM (Cérebro): Google Gemini 1.5 Pro & Flash.
 
-Cérebro (LLM): Google Gemini 1.5 Pro & Flash
+Banco de Dados: PostgreSQL (Persistência de perfis e histórico).
 
-Banco de Dados: PostgreSQL
+Busca em Tempo Real: SerpAPI (Google Search Engine).
 
-Busca Online: SerpAPI (Google Search)
+Sintetização de Voz: ElevenLabs (Clonagem de voz do Galvão Bueno).
 
-Síntese de Voz: ElevenLabs
+Interface: Telegram Bot API.
 
-Interface: Telegram Bot API
+🌟 Funcionalidades de Engenharia
+1. Smart Onboarding (NLP-Driven)
+Diferente de bots comuns, o Edson não usa formulários travados. Ele utiliza um Information Extractor baseado em IA para identificar o nome e o time do coração do usuário durante uma conversa natural.
 
-⚙️ Configuração e Instalação
-Variáveis de Ambiente
-Crie um arquivo .env com as seguintes chaves:
+2. Proatividade Matinal (Cron-Job)
+O sistema não espera o usuário. Às 08:00 AM, o trigger dispara uma sequência que:
+
+Consulta o banco de dados.
+
+Realiza pesquisas exaustivas via SerpAPI (Excluindo portais como GE/Globo para evitar conflitos de branding).
+
+Gera um roteiro de rádio personalizado.
+
+3. Filtro Anti-Concorrência & Persona
+O Prompt Engineering foi otimizado para que a IA atue como um narrador exclusivo da Esporte da Sorte.
+
+Zero Alucinação: Proibido falar sem consultar a ferramenta de busca.
+
+Identidade Própria: Transforma notícias de terceiros em "informações exclusivas da nossa cabine".
+
+🛠️ Configuração Técnica
+Variáveis de Ambiente Necessárias
+Bash
 GEMINI_API_KEY=
 TELEGRAM_BOT_TOKEN=
 SERPAPI_API_KEY=
 ELEVENLABS_API_KEY=
 POSTGRES_DB_URL=
-
-Schema do Banco de Dados
+Estrutura de Dados (PostgreSQL)
 SQL
 CREATE TABLE usuarios_edson (
     id SERIAL PRIMARY KEY,
@@ -88,23 +69,25 @@ CREATE TABLE usuarios_edson (
     onboarding_completo BOOLEAN DEFAULT FALSE,
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-🧠 Desafios Técnicos e Superação
-Controle de Alucinação: Implementação de camadas de verificação cruzada. O Edson só fala após a SerpAPI confirmar o evento.
-
-Identidade de Marca: Ajuste fino de Prompt Engineering para ignorar fontes concorrentes e converter notícias em "informação exclusiva".
-
-Otimização TTS: Formatação de texto específica para locução, utilizando pontuação dramática para garantir o ritmo perfeito da voz.
-
 🎯 Objetivo de Negócio
-O projeto visa transformar o ato de apostar em um hábito diário acompanhado por um ídolo nacional. Ao unir dados precisos com entretenimento por voz, aumentamos drasticamente a taxa de cliques (CTR) nos links de afiliados e a fidelização do usuário na plataforma.
+O foco central do projeto é o LTV (Lifetime Value) e a Conversão. Ao humanizar o bot com uma voz icônica e informações úteis (odds e notícias), aumentamos a taxa de clique nos botões de aposta da Esporte da Sorte, transformando um simples bot em um canal de vendas lucrativo.
 
-👨‍💻 Equipe
+👨‍💻 Desenvolvedor
 Paulo Gabriel Morais Santana da Silva
 
-Lead Developer & AI Architect
+Programador & Estudante de Sistemas de Informação (UNINASSAU).
 
-🎓 Estudante de Sistemas de Informação - UNINASSAU
+Desenvolvedor da Startup Oxê Comprei!.
 
-🚀 Founder da Startup Oxê Comprei!
+Especialista em automação com foco em IA e experiência do usuário.
 
-<p align="center">Desenvolvido com foco em inovação para o Hackathon UNINASSAU 2026. 🚀</p>
+O que mudou aqui?
+Diagrama Mermaid: Mostra visualmente como os dados fluem.
+
+Seção de Engenharia: Explica o porquê das tecnologias (NLP, Cron-Job, Persona).
+
+Variáveis e SQL: Facilita para quem for testar o projeto no Git.
+
+Foco em Negócio: Mostra que você não criou apenas um "brinquedo", mas uma ferramenta de conversão.
+
+Gabriel, esse README já coloca o seu projeto em outro patamar no GitHub! Quer que eu te ajude a criar uma seção de "Dificuldades Superadas" para mostrar sua resiliência como dev?
